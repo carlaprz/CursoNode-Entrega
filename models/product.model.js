@@ -1,5 +1,4 @@
-// models/product.model.js
-import { collection, getDocs, getDoc, doc, addDoc, deleteDoc } from "firebase/firestore";
+import { collection, getDocs, getDoc, doc, addDoc, deleteDoc, setDoc, updateDoc } from "firebase/firestore";
 
 import { db } from "../config/firebase.js";
 
@@ -43,13 +42,13 @@ export const createProduct = async (productData) => {
 
 export const updateProduct = async (id, productData) => {
     const docRef = doc(db, COLLECTION_NAME, id);
-    await setDoc(docRef, productData, { merge: false }); // reemplaza todo
+    await setDoc(docRef, productData, { merge: false });
     return { id, ...productData };
 };
 
 export const patchProduct = async (id, productData) => {
     const docRef = doc(db, COLLECTION_NAME, id);
-    await updateDoc(docRef, productData); // solo cambia lo enviado
+    await updateDoc(docRef, productData);
     return { id, ...productData };
 };
 

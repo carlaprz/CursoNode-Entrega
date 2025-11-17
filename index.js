@@ -15,9 +15,8 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(bodyParser.json());
 
-// Rutas
 app.use("/api", productsRoutes);
-app.use("/auth", authRoutes); //
+app.use("/auth", authRoutes);
 app.use(notFoundHandler);
 
 app.use((err, req, res, next) => {
@@ -29,6 +28,8 @@ app.use((err, req, res, next) => {
     res.status(statusCode).json({ error: message });
 });
 
-app.listen(PORT, () => {
-    console.log(`Servidor escuchando en el puerto ${PORT}`);
-});
+export default app;
+
+if (process.env.NODE_ENV !== "test") {
+    app.listen(PORT, () => console.log(`Servidor escuchando en ${PORT}`));
+}
